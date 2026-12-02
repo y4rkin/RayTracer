@@ -13,15 +13,15 @@ A multi-threaded CPU ray tracer implemented in C++11 from scratch. It simulates 
 
 | Car | Bunny with Planes |
 |:---:|:---:|
-| ![Car](outputs/car.ppm) | ![Bunny with Planes](output/bunny_with_plane.ppm) |
+| ![Car](outputs/car.png) | ![Bunny with Planes](outputs/bunny_with_plane.png) |
 
 | Mirror Spheres | Cornell Box |
 |:---:|:---:|
-| ![Mirror Spheres](output/mirror_spheres.ppm) | ![Cornell Box](output/cornellbox.ppm) |
+| ![Mirror Spheres](outputs/mirror_spheres.png) | ![Cornell Box](outputs/cornellbox.png) |
 
 | Killeroo | Finite Cylinders |
 |:---:|:---:|
-| ![Killeroo](output/killeroo.ppm) | ![Cylinders](output/cylinder.ppm) |
+| ![Killeroo](outputs/killeroo.png) | ![Cylinders](outputs/cylinder.png) |
 
 ---
 ## Lighting and Shading Model
