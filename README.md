@@ -8,22 +8,6 @@
 A multi-threaded CPU ray tracer implemented in C++11 from scratch. It simulates the physical propagation of light in 3D scenes, supporting arbitrary triangle meshes, finite closed cylinders, spheres, infinite planes, shading, recursive specular reflections, hard shadows, and camera models.
 
 ---
-
-## Gallery
-
-| Car | Bunny with Planes |
-|:---:|:---:|
-| ![Car](outputs/Car.png) | ![Bunny with Planes](outputs/bunny_with_plane.png) |
-
-| Mirror Spheres | Cornell Box |
-|:---:|:---:|
-| ![Mirror Spheres](outputs/mirror_spheres.png) | ![Cornell Box](outputs/cornellbox_front.png) |
-
-| Killeroo | Finite Cylinders |
-|:---:|:---:|
-| ![Killeroo](outputs/killeroo.png) | ![Cylinders](outputs/cylinder.png) |
-
----
 ## Lighting and Shading Model
 
 The renderer uses a local illumination model combining ambient, diffuse, and specular components. Point lights contribute according to their distance and orientation relative to the surface, while visibility is determined through shadow ray intersection tests.
@@ -137,14 +121,14 @@ Recursion is bounded by a configurable maximum depth. To prevent self-intersecti
 ├── runall.sh           # Shell script to batch render all scenes in inputs/
 └── nlohmann/           # Header-only JSON library
 ```
-JSON scene parsing and deserialization are implemented using [nlohmann/json](https://github.com/nlohmann/json), a convenient header-only JSON library for C++.
+JSON scene parsing and deserialization are implemented using [nlohmann/json](https://github.com/nlohmann/json), a header-only JSON library for C++.
 
 ---
 
 ## Setup
 
 ### Prerequisites
-* A C++ compiler supporting C++11 (e.g., `g++` 4.8+)
+* `g++`
 * `make`
 * POSIX Threads library (`pthread`)
 
@@ -224,6 +208,22 @@ Scenes are structured as JSON files. A high-level overview of the schema:
   }
 }
 ```
+
+---
+
+## Gallery
+
+| Car | Bunny with Planes |
+|:---:|:---:|
+| ![Car](outputs/Car.png) | ![Bunny with Planes](outputs/bunny_with_plane.png) |
+
+| Mirror Spheres | Cornell Box |
+|:---:|:---:|
+| ![Mirror Spheres](outputs/mirror_spheres.png) | ![Cornell Box](outputs/cornellbox_front.png) |
+
+| Killeroo | Finite Cylinders |
+|:---:|:---:|
+| ![Killeroo](outputs/killeroo.png) | ![Cylinders](outputs/cylinder.png) |
 ---
 
 ## License
