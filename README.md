@@ -43,10 +43,8 @@ where $k_a$ is the material's ambient reflectance coefficient and $I_a$ is the s
 Diffuse reflection models the interaction of light with matte surfaces. According to Lambert's cosine law, the reflected intensity is proportional to the cosine of the angle between the surface normal and the incoming light direction.
 
 $$
-L_d =
-\frac{k_d \odot I}{r^2}
-\max(0,\mathbf{n}\cdot\mathbf{l})
-$$\]$$
+L_d = k_d \odot \frac{I}{r^2} \max(0,\mathbf{n}\cdot\mathbf{l})
+$$
 
 where $k_d$ is the diffuse reflectance coefficient, $I$ is the point light's intensity, $r$ is the distance from the surface point to the light source, and $\mathbf{n}$ and $\mathbf{l}$ are the unit surface normal and light direction, respectively.
 
@@ -66,7 +64,7 @@ The resulting specular contribution is:
 
 $$
 L_s =
-\frac{k_s \odot I}{r^2}
+k_s \odot \frac{I}{r^2}
 \max(0,\mathbf{n}\cdot\mathbf{h})^p
 $$
 
@@ -84,10 +82,10 @@ k_a \odot I_a +
 \sum_{i=1}^{N}
 V_i
 \left[
-\frac{k_d \odot I_i}{r_i^2}
+k_d \odot \frac{I_i}{r_i^2}
 \max(0,\mathbf{n}\cdot\mathbf{l}_i)
 +
-\frac{k_s \odot I_i}{r_i^2}
+k_s \odot \frac{I_i}{r_i^2}
 \max(0,\mathbf{n}\cdot\mathbf{h}_i)^p
 \right]
 $$
