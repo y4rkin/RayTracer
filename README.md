@@ -32,53 +32,53 @@ The renderer uses a local illumination model combining ambient, diffuse, and spe
 
 Ambient illumination provides a constant contribution independent of the surface orientation or the position of light sources.
 
-\[
+$$
 L_a = k_a \odot I_a
-\]
+$$
 
-where \(k_a\) is the material's ambient reflectance coefficient and \(I_a\) is the scene's ambient light intensity. The operator \(\odot\) denotes component-wise RGB multiplication.
+where $k_a$ is the material's ambient reflectance coefficient and $I_a$ is the scene's ambient light intensity. The operator $\odot$ denotes component-wise RGB multiplication.
 
 ### Lambertian (Diffuse) Shading
 
 Diffuse reflection models the interaction of light with matte surfaces. According to Lambert's cosine law, the reflected intensity is proportional to the cosine of the angle between the surface normal and the incoming light direction.
 
-\[
+$$
 L_d =
 \frac{k_d \odot I}{r^2}
 \max(0,\mathbf{n}\cdot\mathbf{l})
-\]
+$$\]$$
 
-where \(k_d\) is the diffuse reflectance coefficient, \(I\) is the point light's intensity, \(r\) is the distance from the surface point to the light source, and \(\mathbf{n}\) and \(\mathbf{l}\) are the unit surface normal and light direction, respectively.
+where $k_d$ is the diffuse reflectance coefficient, $I$ is the point light's intensity, $r$ is the distance from the surface point to the light source, and $\mathbf{n}$ and $\mathbf{l}$ are the unit surface normal and light direction, respectively.
 
-Since both vectors are normalized, their dot product directly gives \(\cos\theta\). The maximum operation prevents light from contributing to surfaces facing away from the source. The inverse-square term accounts for the attenuation of light intensity with distance.
+Since both vectors are normalized, their dot product directly gives $\cos\theta$. The maximum operation prevents light from contributing to surfaces facing away from the source. The inverse-square term accounts for the attenuation of light intensity with distance.
 
 ### Blinn–Phong Specular Shading
 
 Specular highlights are computed using the Blinn–Phong reflection model. Instead of directly comparing the reflected light direction with the viewing direction, the model uses a halfway vector:
 
-\[
+$$
 \mathbf{h} =
 \frac{\mathbf{v}+\mathbf{l}}
-{\|\mathbf{v}+\mathbf{l}\|}
-\]
+{|\mathbf{v}+\mathbf{l}|}
+$$
 
 The resulting specular contribution is:
 
-\[
+$$
 L_s =
 \frac{k_s \odot I}{r^2}
 \max(0,\mathbf{n}\cdot\mathbf{h})^p
-\]
+$$
 
-where \(k_s\) is the specular reflectance coefficient, \(\mathbf{v}\) is the unit viewing direction, and \(p\) is the material's Phong exponent.
+where $k_s$ is the specular reflectance coefficient, $\mathbf{v}$ is the unit viewing direction, and $p$ is the material's Phong exponent.
 
 The exponent controls the sharpness of the highlight: larger values produce smaller and more concentrated highlights, while smaller values produce broader ones.
 
 ### Multiple Point Lights
 
-For a scene containing \(N\) point light sources, the diffuse and specular contributions are accumulated independently for each light. Including ambient illumination, the resulting local shading model is:
+For a scene containing $N$ point light sources, the diffuse and specular contributions are accumulated independently for each light. Including ambient illumination, the resulting local shading model is:
 
-\[
+$$
 L =
 k_a \odot I_a +
 \sum_{i=1}^{N}
@@ -90,30 +90,30 @@ V_i
 \frac{k_s \odot I_i}{r_i^2}
 \max(0,\mathbf{n}\cdot\mathbf{h}_i)^p
 \right]
-\]
+$$
 
-where \(I_i\), \(r_i\), \(\mathbf{l}_i\), and \(\mathbf{h}_i\) denote the intensity, distance, light direction, and halfway vector of the \(i\)-th light source, respectively.
+where $I_i$, $r_i$, $\mathbf{l}_i$, and $\mathbf{h}_i$ denote the intensity, distance, light direction, and halfway vector of the $i$-th light source, respectively.
 
-The visibility factor \(V_i\) is binary: it is 1 when the light source is visible from the surface point and 0 when an intersection along the shadow ray occludes it. Shadow rays are tested against the scene geometry to determine this visibility.
+The visibility factor $V_i$ is binary: it is 1 when the light source is visible from the surface point and 0 when an intersection along the shadow ray occludes it. Shadow rays are tested against the scene geometry to determine this visibility.
 
 ### Recursive Specular Reflection
 
-Perfect mirror reflection is modeled using the reflection of the incoming ray about the surface normal. Given a normalized incoming ray direction \(\mathbf{d}\) and a normalized surface normal \(\mathbf{n}\), the reflected direction is:
+Perfect mirror reflection is modeled using the reflection of the incoming ray about the surface normal. Given a normalized incoming ray direction $\mathbf{d}$ and a normalized surface normal $\mathbf{n}$, the reflected direction is:
 
-\[
+$$
 \mathbf{r} =
 \mathbf{d} -
 2(\mathbf{d}\cdot\mathbf{n})\mathbf{n}
-\]
+$$
 
 The reflected ray is traced recursively, allowing it to intersect other objects and contribute their computed radiance to the original surface:
 
-\[
+$$
 L_{\text{mirror}} =
 k_m \odot L_{\text{recursive}}(\mathbf{p},\mathbf{r})
-\]
+$$
 
-where \(k_m\) is the material's mirror reflectance RGB coefficient, \(\mathbf{p}\) is the reflection ray's origin, and \(L_{\text{recursive}}\) is the radiance returned by tracing the reflected ray.
+where $k_m$ is the material's mirror reflectance RGB coefficient, $\mathbf{p}$ is the reflection ray's origin, and $L_{\text{recursive}}$ is the radiance returned by tracing the reflected ray.
 
 Recursion is bounded by a configurable maximum depth. To prevent self-intersections and numerical artifacts, secondary rays are spawned from a slightly offset position along the surface normal.
 
