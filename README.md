@@ -38,14 +38,15 @@ A multi-threaded CPU ray tracer implemented in C++11 from scratch. It simulates 
 ## Project Structure
 ```text
 .
+├── nlohmann/           # Header-only JSON library
+├── inputs/             # Sample scene definition files (JSON)
+├── outputs/            # Reference rendered PPM images
 ├── Makefile            # Build configuration with optimization flags (-O3)
 ├── main.cpp            # Core ray tracing routine, thread worker pool, and shading logic
 ├── types.h             # Geometric surfaces (Sphere, Plane, Triangle, Cylinder), HitRecord, Ray, Material
 ├── vector3.h           # 3D Vector math library (dot, cross, normalization, scalar ops) and RGB struct
 ├── parser.h / .cpp     # Scene deserialization and vertex/face unpacker
 ├── ppm.h / .cpp        # PPM (P3) format serializer with color clamping
-├── inputs/             # Sample scene definition files (JSON)
-├── outputs/            # Reference rendered PPM images
 ├── runall.sh           # Shell script to batch render all scenes in inputs/
 └── nlohmann/           # Header-only JSON library
 ```
