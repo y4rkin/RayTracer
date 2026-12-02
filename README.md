@@ -27,6 +27,12 @@ A multi-threaded CPU ray tracer implemented in C++11 from scratch. It simulates 
 
 ## Features
 
+### Geometric Primitives
+* **Arbitrary Triangle Meshes**: Efficient barycentric coordinates computation via Möller–Trumbore ray-triangle intersection.
+* **Finite Right Circular Cylinders**: Analytical intersection with both the lateral tube surface and the two circular end caps ($\pm h/2$ along cylinder axis).
+* **Spheres**: Exact quadratic ray-sphere intersection with boundary/exit root tracking.
+* **Infinite Planes**: Defined by an arbitrary center point and outward-facing normal.
+
 ---
 
 ## Project Structure
