@@ -13,7 +13,7 @@ A multi-threaded CPU ray tracer implemented in C++11 from scratch. It simulates 
 
 | Car | Bunny with Planes |
 |:---:|:---:|
-| ![Car](output/car.ppm) | ![Bunny with Planes](output/bunny_with_plane.ppm) |
+| ![Car](outputs/car.ppm) | ![Bunny with Planes](output/bunny_with_plane.ppm) |
 
 | Mirror Spheres | Cornell Box |
 |:---:|:---:|
