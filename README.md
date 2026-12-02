@@ -34,7 +34,7 @@ where $k_d$ is the diffuse reflectance coefficient, $I$ is the point light's int
 
 Since both vectors are normalized, their dot product directly gives $\cos\theta$. The maximum operation prevents light from contributing to surfaces facing away from the source. The inverse-square term accounts for the attenuation of light intensity with distance.
 
-### Blinn–Phong Specular Shading
+### Blinn–Phong (Specular) Shading
 
 Specular highlights are computed using the Blinn–Phong reflection model. Instead of directly comparing the reflected light direction with the viewing direction, the model uses a halfway vector:
 
