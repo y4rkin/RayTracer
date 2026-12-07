@@ -213,7 +213,7 @@ Scenes are structured as JSON files. A high-level overview of the schema:
 
 ## Gallery
 
-| Car | Bunny with Planes |
+| Car | Stanford Bunny with Planes |
 |:---:|:---:|
 | ![Car](outputs/Car.png) | ![Stanford Bunny with Planes](outputs/bunny_with_plane.png) |
 
